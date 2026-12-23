@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
-import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -33,7 +33,7 @@ test("a run killed mid-repair resumes there and repeats no finished step", async
   const dir = tempDir(t);
   const { state, queueFile, start } = setup(t, dir, [await fixtureRepo(dir)]);
 
-  const child = spawn(process.execPath, [fileURLToPath(new URL("crash-child.ts", import.meta.url)), queueFile, state], { stdio: ["ignore", "pipe", "inherit"] });
+  const child = spawn(process.execPath, [fileURLToPath(new URL("crash-child.ts", import.meta.url)), queueFile, state], { cwd: dir, stdio: ["ignore", "pipe", "inherit"] });
   const exited = new Promise((resolve) => child.once("exit", resolve));
   let output = "";
   const orphan = await new Promise<number>((resolve, reject) => {
@@ -115,7 +115,8 @@ test("a leftover process recorded by an earlier run is stopped, but not one that
   writeFileSync(join(state, "child.json"), JSON.stringify({ pid: leftover.pid, at: startedAt }));
   await start(fakeModels([]));
   await exited;
-  assert.deepEqual(readLog(state).filter((e) => e.event === "orphan_killed").map((e) => e.pid), [leftover.pid]);
+  const killed = readLog(state).filter((e) => e.event === "orphan_killed");
+  assert.deepEqual(killed.map((e) => Object.keys(e)), [["ts", "event"]], "logged once, without the recorded pid");
 });
 
 test("two runs cannot share a state folder", async (t) => {
@@ -123,5 +124,18 @@ test("two runs cannot share a state folder", async (t) => {
   const { state, start } = setup(t, dir, []);
   await start(fakeModels([]));
   writeFileSync(join(state, "lock.json"), JSON.stringify({ pid: process.pid, at: Math.round(Date.now() - process.uptime() * 1000) }));
-  await assert.rejects(start(fakeModels([])), /another run/);
+  await assert.rejects(start(fakeModels([])), { message: `another run is using ${state}` });
+});
+
+test("a damaged lock or child file stops the run without showing its content", async (t) => {
+  const dir = tempDir(t);
+  const { state, start } = setup(t, dir, []);
+  await start(fakeModels([]));
+  for (const name of ["lock.json", "child.json"]) {
+    for (const content of ["private-value", '{"pid":"private-value","at":1}', "null"]) {
+      writeFileSync(join(state, name), content);
+      await assert.rejects(start(fakeModels([])), { message: `${name} is damaged; delete it if no other run is using this state folder` });
+    }
+    rmSync(join(state, name));
+  }
 });

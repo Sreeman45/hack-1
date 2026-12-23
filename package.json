@@ -15,7 +15,7 @@
     "testimony": "node src/cli.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --test --test-concurrency=1 \"test/**/*.test.ts\"",
-    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage \"--test-coverage-include=src/**/*.ts\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/**/*.test.ts\""
+    "coverage": "node --test --test-concurrency=1 --experimental-test-coverage \"--test-coverage-include=src/**/*.ts\" --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info \"test/**/*.test.ts\" && node test/lcov-paths.ts"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.9.0",

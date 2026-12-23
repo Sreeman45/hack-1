@@ -1,12 +1,12 @@
 import { existsSync, mkdirSync, rmSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { basename, join } from "node:path";
 import type { AgentWorkflowCheckpoint } from "@future-agi/omega-core";
 import { runFlow, type FlowContext, type MutationState, type Transient } from "./flow.ts";
 import { realModels, type Models } from "./models.ts";
 import { isMutable, listMutations, type Mutation } from "./mutations.ts";
 import { Clone, repoName, type QueuedRepo } from "./repo.ts";
 import { writeReport } from "./report.ts";
-import { createLog, errorText, killTree, readJson, runProc, sleep, tail, writeAtomic, type Log } from "./util.ts";
+import { createLog, errorText, killTree, readJson, runProc, sleep, systemTool, tail, writeAtomic, type Log } from "./util.ts";
 
 interface Active {
   readonly start: MutationState;
@@ -18,10 +18,22 @@ interface ProcMark {
   readonly at: number;
 }
 
+/** Reads lock.json or child.json. What they hold is never printed or logged, not even inside a parse error. */
+function readMark(file: string): ProcMark | undefined {
+  let mark: ProcMark | undefined;
+  try {
+    mark = readJson<ProcMark>(file);
+    if (mark === undefined || (Number.isSafeInteger(mark.pid) && mark.pid > 0 && Number.isFinite(mark.at))) return mark;
+  } catch {
+    // Reported below, without the content.
+  }
+  throw new Error(`${basename(file)} is damaged; delete it if no other run is using this state folder`);
+}
+
 /** True only for the same process: Windows reuses pids, so the start time must match too. */
 async function isAlive({ pid, at }: ProcMark): Promise<boolean> {
-  const script = `$p = Get-Process -Id ${Number(pid)} -ErrorAction SilentlyContinue; if ($p) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() }`;
-  const result = await runProc(["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", script], { cwd: process.cwd(), timeoutMs: 30_000 });
+  const script = `$p = Get-Process -Id ${pid} -ErrorAction SilentlyContinue; if ($p) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() }`;
+  const result = await runProc([systemTool("WindowsPowerShell", "v1.0", "powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script], { cwd: process.cwd(), timeoutMs: 30_000 });
   const started = Number(result.stdout.trim());
   return started > 0 && Math.abs(started - at) < 5_000;
 }
@@ -33,6 +45,7 @@ interface Lane {
   pending?: Mutation[];
 }
 
+/** The paths are used as given: the command line checks them with projectPath first. */
 export interface RunOptions {
   readonly queueFile: string;
   readonly stateDir: string;
@@ -42,7 +55,7 @@ export interface RunOptions {
 }
 
 export async function run(options: RunOptions): Promise<number> {
-  const state = resolve(options.stateDir);
+  const state = options.stateDir;
   mkdirSync(state, { recursive: true });
   const queue = readJson<QueuedRepo[]>(options.queueFile);
   if (!queue) throw new Error(`queue not found: ${options.queueFile}`);
@@ -51,15 +64,15 @@ export async function run(options: RunOptions): Promise<number> {
   const lockFile = join(state, "lock.json");
   const childFile = join(state, "child.json");
   const activeFile = join(state, "active.json");
-  const lock = readJson<ProcMark>(lockFile);
-  if (lock && (await isAlive(lock))) throw new Error(`another run (pid ${lock.pid}) is using ${state}`);
+  const lock = readMark(lockFile);
+  if (lock && (await isAlive(lock))) throw new Error(`another run is using ${state}`);
+  const orphan = readMark(childFile);
   writeAtomic(lockFile, JSON.stringify({ pid: process.pid, at: Math.round(Date.now() - process.uptime() * 1000) }));
 
   const log = createLog(join(state, "run.jsonl"));
   // A killed run can leave its Tirion or test process editing the clone.
-  const orphan = readJson<ProcMark>(childFile);
   if (orphan && (await isAlive(orphan))) {
-    log("orphan_killed", { pid: orphan.pid });
+    log("orphan_killed");
     killTree(orphan.pid);
     await sleep(2_000);
   }

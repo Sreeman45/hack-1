@@ -82,8 +82,11 @@ export function resolveCommand(argv: readonly string[]): [string, string[]] {
   return [command, args];
 }
 
+/** A Windows tool by its full path, so a program of the same name elsewhere on PATH is never started. */
+export const systemTool = (...parts: string[]): string => join(process.env.SystemRoot ?? "C:\\Windows", "System32", ...parts);
+
 export function killTree(pid: number): void {
-  if (process.platform === "win32") spawn("taskkill", ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }).on("error", () => {});
+  if (process.platform === "win32") spawn(systemTool("taskkill.exe"), ["/PID", String(pid), "/T", "/F"], { stdio: "ignore", windowsHide: true }).on("error", () => {});
   else process.kill(pid, "SIGKILL");
 }
 

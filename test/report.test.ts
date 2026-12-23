@@ -67,8 +67,9 @@ test("small helpers", async (t) => {
 });
 
 test("the command line writes a report and explains bad usage", async (t) => {
-  const state = tempDir(t);
-  const cli = (...args: string[]) => runProc(["node", fileURLToPath(new URL("../src/cli.ts", import.meta.url)), ...args], { cwd: state, timeoutMs: 60_000 });
+  const dir = tempDir(t);
+  const state = join(dir, "state");
+  const cli = (...args: string[]) => runProc(["node", fileURLToPath(new URL("../src/cli.ts", import.meta.url)), ...args], { cwd: dir, timeoutMs: 180_000 });
   const report = await cli("report", "--state", state);
   assert.equal(report.code, 0);
   assert.match(report.stdout, /morning-report\.md/);

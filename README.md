@@ -29,9 +29,9 @@ A rejected test gets one more attempt. After that the bug is listed under "Needs
 |---|---|---|
 | Repairer | Tirion with Claude Opus 5.6 | Writes the test, or claims that the bug changes nothing |
 | Verifier | Plain code, no model | Whether the test really catches the bug |
-| Reviewer | An Omega agent on Gemini 3 Flash | Whether a proven test is good enough to keep |
+| Reviewer | An Omega agent on Gemini 3 Flash or a fallback | Whether a proven test is good enough to keep |
 
-The reviewer cannot approve a test that failed verification. If Gemini 3 Flash is busy, it is retried twice, then Gemini 3.5 Flash-Lite and Gemini 2.5 Flash are tried. The log and the report name the model behind each review.
+The reviewer cannot approve a test that failed verification. If Gemini 3 Flash is busy, it is retried twice, then Gemini 3.5 Flash-Lite and Gemini 2.5 Flash are tried. The log and the report name the model behind each review. In the overnight run, most reviews came from Gemini 3.5 Flash-Lite, after Gemini 3 Flash reached its daily limit.
 
 ## How to run it
 
@@ -45,6 +45,8 @@ node src/cli.ts check                                                     # one 
 node src/cli.ts run --queue repos.json --state state/night --hours 6.5
 node src/cli.ts report --state state/night                                # rebuild the report
 ```
+
+Run these from the project folder. `--queue` and `--state` must be below it, and a link or junction that leads out of it is rejected.
 
 Add `--max-missed 1` to `run` for a short trial that stops after the first missed bug.
 
@@ -103,7 +105,7 @@ GitHub Actions runs the same checks and a SonarQube Cloud scan. The scan needs a
 ## Built with
 
 - **Tirion with Claude Opus 5.6:** wrote this project, and writes the repairs.
-- **Omega** ([`@future-agi/omega-core`](https://github.com/future-agi/omega)) **with Gemini 3 Flash:** runs the workflows, checkpoints and reviews, with Gemini 3.5 Flash-Lite and Gemini 2.5 Flash as fallbacks.
+- **Omega** ([`@future-agi/omega-core`](https://github.com/future-agi/omega)) **with Gemini:** runs the workflows, checkpoints and reviews. Gemini 3 Flash is tried first, then Gemini 3.5 Flash-Lite, which gave most of the overnight reviews, then Gemini 2.5 Flash.
 - **Claude Code:** planning, repository selection, code review and a small `repos.json` fix.
 
 ## License

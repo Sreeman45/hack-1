@@ -53,7 +53,7 @@ export function writeFiles(dir: string, files: Readonly<Record<string, string>>)
 }
 
 export function tempDir(t: TestContext): string {
-  const dir = realpathSync(mkdtempSync(join(tmpdir(), "testimony-test-")));
+  const dir = realpathSync.native(mkdtempSync(join(tmpdir(), "testimony-test-")));
   t.after(() => rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }));
   return dir;
 }
