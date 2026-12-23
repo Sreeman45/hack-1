@@ -30,6 +30,7 @@ flowchart TD
     G --> I["Morning report"]
     C --> I
     H --> I
+    I --> J["Developer reviews the report<br/>and merges the tests they want"]
 ```
 
 **Omega** runs the night shift: it moves each bug through the steps and saves a checkpoint after every one. **Tirion** does the repair. Only test files may change, and nothing is pushed.
@@ -49,6 +50,24 @@ The reviewer tries these models in order:
 3. **Gemini 2.5 Flash** (second fallback)
 
 If all three fail, Testimony logs it, waits and tries again. In the overnight run, Gemini 3 Flash reached its daily limit after about 27 minutes, and Flash-Lite took over by itself.
+
+## What you get in the morning
+
+Open **`morning-report.md`** in the state folder, for example `state/night/morning-report.md`. It is a plain file, updated after every bug, so it is there even if the run stops early. For each missed bug it shows:
+
+- the bug, as a diff
+- the new test that catches it
+- the proof: the test passes on the original and fails on the bug
+- anything that needs a human decision, with the reason
+
+The accepted tests are commits on a local branch, `testimony/repairs`, in each cloned repository. Review them, then keep the ones you want:
+
+```powershell
+git -C state/night/repos/ufo log testimony/repairs                        # see the new tests
+git -C state/night/repos/ufo format-patch <pinned commit>..testimony/repairs   # export them as patches
+```
+
+Testimony never pushes or opens a pull request. You decide what gets merged.
 
 ## Overnight run
 
