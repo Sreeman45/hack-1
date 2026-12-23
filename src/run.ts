@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
 import type { AgentWorkflowCheckpoint } from "@future-agi/omega-core";
 import { runFlow, type FlowContext, type MutationState, type Transient } from "./flow.ts";
+import { realModels, type Models } from "./models.ts";
 import { isMutable, listMutations, type Mutation } from "./mutations.ts";
 import { Clone, repoName, type QueuedRepo } from "./repo.ts";
 import { writeReport } from "./report.ts";
@@ -37,6 +38,7 @@ export interface RunOptions {
   readonly stateDir: string;
   readonly hours: number;
   readonly maxMissed: number;
+  readonly models?: Models;
 }
 
 export async function run(options: RunOptions): Promise<number> {
@@ -80,7 +82,7 @@ export async function run(options: RunOptions): Promise<number> {
     current = `${lane.name} ${mutation.id}`;
     const transient: Transient = {};
     const ctx: FlowContext = {
-      clone: lane.clone, log, deadline, transient,
+      clone: lane.clone, log, deadline, transient, models: options.models ?? realModels,
       answerFile: join(state, "last-answer.txt"),
       saveCheckpoint: (checkpoint) => writeAtomic(activeFile, JSON.stringify({ start: active.start, checkpoint }))
     };

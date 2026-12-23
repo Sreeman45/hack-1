@@ -1,6 +1,6 @@
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import { AgentWorkflowRunner, OmegaRuntime, ToolRegistry, defineWorkflow, inputStep, outputStep, tool, toolStep, type AgentWorkflowCheckpoint, type JsonObject, type JsonValue } from "@future-agi/omega-core";
-import { askReviewer, runTirion } from "./models.ts";
+import type { Models } from "./models.ts";
 import { isRunnableTest, isTestPath, type Mutation } from "./mutations.ts";
 import type { Clone } from "./repo.ts";
 import { tail, type Log } from "./util.ts";
@@ -41,6 +41,7 @@ export interface FlowContext {
   readonly log: Log;
   readonly deadline: number;
   readonly answerFile: string;
+  readonly models: Models;
   readonly transient: Transient;
   readonly saveCheckpoint: (checkpoint: AgentWorkflowCheckpoint) => void;
 }
@@ -80,10 +81,10 @@ const test: Step = async (s, { clone, log }) => {
   return caught ? { ...s, status: "caught" } : s;
 };
 
-const repair: Step = async (previous, { clone, log, answerFile, transient }) => {
+const repair: Step = async (previous, { clone, log, answerFile, models, transient }) => {
   const s: MutationState = { ...previous, attempt: previous.attempt + 1 };
   rmSync(answerFile, { force: true });
-  const result = await runTirion(clone.dir, repairPrompt(s, clone), { onSpawn: clone.onSpawn, answerFile });
+  const result = await models.runTirion(clone.dir, repairPrompt(s, clone), { onSpawn: clone.onSpawn, answerFile });
   const changes = await clone.changes(s.base);
   log("tirion", { repo: s.repo, mutation: s.mutation.id, attempt: s.attempt, exit: result.code, ms: result.ms, timedOut: result.timedOut, changed: changes.map((c) => c.file) });
   const output = `${result.stderr}\n${result.stdout}`;
@@ -136,7 +137,7 @@ const review: Step = async (s, ctx) => {
   // Without a verified test the reviewer has one question left: is the mutation equivalent?
   if (!s.verified && !last && !s.equivalentClaim) return s;
   const around = ctx.clone.read(s.mutation.file).split("\n").slice(Math.max(0, s.mutation.line - 30), s.mutation.line + 30).join("\n");
-  const verdict: Review = await askReviewer([
+  const verdict: Review = await ctx.models.askReviewer([
     `A mutation was planted in ${s.mutation.file}:\n${s.diff}`,
     `The original code around it:\n${around}`,
     s.verified

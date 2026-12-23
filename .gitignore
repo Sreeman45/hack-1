@@ -2,6 +2,8 @@ node_modules/
 state/
 .testimony/
 coverage/
+lcov.info
+.scannerwork/
 .env
 .env.*
 *.key

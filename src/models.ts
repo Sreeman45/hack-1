@@ -48,7 +48,7 @@ export function runTirion(cwd: string, prompt: string, options: TirionOptions = 
 function reviewProvider(model: string): ModelProvider {
   const apiKey = process.env.GEMINI_API_KEY?.trim();
   if (!apiKey) throw new Error("GEMINI_API_KEY is not set");
-  return createProviderFromModel(model, { apiKey, oneKey: false, totalTimeoutMs: 90_000 });
+  return createProviderFromModel(model, { apiKey, oneKey: false, retry: false, totalTimeoutMs: 90_000 });
 }
 
 /** One Omega agent run. Local only: no trace exporters, and no retries of its own. */
@@ -107,6 +107,14 @@ export async function askReviewer(input: string, log: Log, deadline: number, tra
     await sleep(waitMs);
   }
 }
+
+/** The two model calls the flow makes, so tests can stand in for both. */
+export interface Models {
+  readonly runTirion: typeof runTirion;
+  readonly askReviewer: typeof askReviewer;
+}
+
+export const realModels: Models = { runTirion, askReviewer };
 
 async function checkTirion(): Promise<string> {
   const dir = mkdtempSync(join(tmpdir(), "testimony-check-"));
