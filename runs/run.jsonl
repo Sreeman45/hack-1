@@ -6330,3 +6330,75 @@
 {"ts":"2026-12-23T18:22:45.846Z","event":"step","repo":"h3","mutation":"e101a5a93931","step":"mutate"}
 {"ts":"2026-12-23T18:22:46.159Z","event":"step","repo":"h3","mutation":"e101a5a93931","step":"test"}
 {"ts":"2026-12-23T18:22:46.301Z","event":"heartbeat","current":"h3 e101a5a93931","minutesLeft":34}
+{"ts":"2026-12-23T18:23:46.306Z","event":"heartbeat","current":"h3 e101a5a93931","minutesLeft":33}
+{"ts":"2026-12-23T18:24:35.826Z","event":"caught","repo":"h3","mutation":"e101a5a93931","ms":109424,"timedOut":true}
+{"ts":"2026-12-23T18:24:36.612Z","event":"result","repo":"h3","mutation":"e101a5a93931","at":"src/response.ts:37","status":"caught"}
+{"ts":"2026-12-23T18:24:37.066Z","event":"step","repo":"ufo","mutation":"05735e05e36c","step":"mutate"}
+{"ts":"2026-12-23T18:24:37.701Z","event":"step","repo":"ufo","mutation":"05735e05e36c","step":"test"}
+{"ts":"2026-12-23T18:24:43.281Z","event":"caught","repo":"ufo","mutation":"05735e05e36c","ms":5051,"timedOut":false}
+{"ts":"2026-12-23T18:24:44.001Z","event":"result","repo":"ufo","mutation":"05735e05e36c","at":"src/utils.ts:637","status":"caught"}
+{"ts":"2026-12-23T18:24:44.452Z","event":"step","repo":"citty","mutation":"2b47ec8920ee","step":"mutate"}
+{"ts":"2026-12-23T18:24:45.308Z","event":"step","repo":"citty","mutation":"2b47ec8920ee","step":"test"}
+{"ts":"2026-12-23T18:24:46.309Z","event":"heartbeat","current":"citty 2b47ec8920ee","minutesLeft":32}
+{"ts":"2026-12-23T18:24:49.049Z","event":"caught","repo":"citty","mutation":"2b47ec8920ee","ms":3242,"timedOut":false}
+{"ts":"2026-12-23T18:24:49.761Z","event":"result","repo":"citty","mutation":"2b47ec8920ee","at":"src/usage.ts:109","status":"caught"}
+{"ts":"2026-12-23T18:24:50.171Z","event":"step","repo":"h3","mutation":"e76a9db5876e","step":"mutate"}
+{"ts":"2026-12-23T18:24:50.913Z","event":"step","repo":"h3","mutation":"e76a9db5876e","step":"test"}
+{"ts":"2026-12-23T18:25:11.857Z","event":"caught","repo":"h3","mutation":"e76a9db5876e","ms":20370,"timedOut":false}
+{"ts":"2026-12-23T18:25:12.196Z","event":"result","repo":"h3","mutation":"e76a9db5876e","at":"src/response.ts:42","status":"caught"}
+{"ts":"2026-12-23T18:25:12.320Z","event":"step","repo":"ufo","mutation":"e6f3265494c9","step":"mutate"}
+{"ts":"2026-12-23T18:25:12.579Z","event":"step","repo":"ufo","mutation":"e6f3265494c9","step":"test"}
+{"ts":"2026-12-23T18:25:13.854Z","event":"caught","repo":"ufo","mutation":"e6f3265494c9","ms":1071,"timedOut":false}
+{"ts":"2026-12-23T18:25:14.110Z","event":"result","repo":"ufo","mutation":"e6f3265494c9","at":"src/utils.ts:639","status":"caught"}
+{"ts":"2026-12-23T18:25:14.232Z","event":"step","repo":"citty","mutation":"d3a6d8c612a2","step":"mutate"}
+{"ts":"2026-12-23T18:25:14.893Z","event":"step","repo":"citty","mutation":"d3a6d8c612a2","step":"test"}
+{"ts":"2026-12-23T18:25:18.964Z","event":"caught","repo":"citty","mutation":"d3a6d8c612a2","ms":3523,"timedOut":false}
+{"ts":"2026-12-23T18:25:19.882Z","event":"result","repo":"citty","mutation":"d3a6d8c612a2","at":"src/usage.ts:112","status":"caught"}
+{"ts":"2026-12-23T18:25:20.289Z","event":"step","repo":"h3","mutation":"0907bc18818e","step":"mutate"}
+{"ts":"2026-12-23T18:25:20.983Z","event":"step","repo":"h3","mutation":"0907bc18818e","step":"test"}
+{"ts":"2026-12-23T18:25:45.058Z","event":"caught","repo":"h3","mutation":"0907bc18818e","ms":23479,"timedOut":false}
+{"ts":"2026-12-23T18:25:45.376Z","event":"result","repo":"h3","mutation":"0907bc18818e","at":"src/response.ts:49","status":"caught"}
+{"ts":"2026-12-23T18:25:45.507Z","event":"step","repo":"ufo","mutation":"6e99191ca994","step":"mutate"}
+{"ts":"2026-12-23T18:25:45.753Z","event":"step","repo":"ufo","mutation":"6e99191ca994","step":"test"}
+{"ts":"2026-12-23T18:25:46.324Z","event":"heartbeat","current":"ufo 6e99191ca994","minutesLeft":31}
+{"ts":"2026-12-23T18:25:49.788Z","event":"caught","repo":"ufo","mutation":"6e99191ca994","ms":3608,"timedOut":false}
+{"ts":"2026-12-23T18:25:50.028Z","event":"result","repo":"ufo","mutation":"6e99191ca994","at":"src/utils.ts:644","status":"caught"}
+{"ts":"2026-12-23T18:25:50.164Z","event":"step","repo":"citty","mutation":"96c36e3a5d42","step":"mutate"}
+{"ts":"2026-12-23T18:25:50.408Z","event":"step","repo":"citty","mutation":"96c36e3a5d42","step":"test"}
+{"ts":"2026-12-23T18:25:51.508Z","event":"caught","repo":"citty","mutation":"96c36e3a5d42","ms":914,"timedOut":false}
+{"ts":"2026-12-23T18:25:51.856Z","event":"result","repo":"citty","mutation":"96c36e3a5d42","at":"src/usage.ts:112","status":"caught"}
+{"ts":"2026-12-23T18:25:52.053Z","event":"step","repo":"h3","mutation":"ab5e33008005","step":"mutate"}
+{"ts":"2026-12-23T18:25:52.363Z","event":"step","repo":"h3","mutation":"ab5e33008005","step":"test"}
+{"ts":"2026-12-23T18:25:57.437Z","event":"caught","repo":"h3","mutation":"ab5e33008005","ms":4811,"timedOut":false}
+{"ts":"2026-12-23T18:25:57.784Z","event":"result","repo":"h3","mutation":"ab5e33008005","at":"src/response.ts:49","status":"caught"}
+{"ts":"2026-12-23T18:25:57.912Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"mutate"}
+{"ts":"2026-12-23T18:25:58.166Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"test"}
+{"ts":"2026-12-23T18:25:59.590Z","event":"missed","repo":"ufo","mutation":"f430351d168c","ms":1087,"timedOut":false}
+{"ts":"2026-12-23T18:25:59.592Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"repair1"}
+{"ts":"2026-12-23T18:26:24.621Z","event":"tirion","repo":"ufo","mutation":"f430351d168c","attempt":1,"exit":0,"ms":24612,"timedOut":false,"changed":["test/resolve.test.ts"]}
+{"ts":"2026-12-23T18:26:24.727Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"verify1"}
+{"ts":"2026-12-23T18:26:27.868Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"review1"}
+{"ts":"2026-12-23T18:26:28.237Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":1,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 3000ms"}
+{"ts":"2026-12-23T18:26:31.378Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":2,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 6000ms"}
+{"ts":"2026-12-23T18:26:37.565Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":3,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"next model"}
+{"ts":"2026-12-23T18:26:38.391Z","event":"review","repo":"ufo","mutation":"f430351d168c","attempt":1,"model":"google:gemini-3.5-flash-lite","changesBehavior":true,"brittle":false,"reason":"The test correctly checks that passing an empty hash (#) retains the previous hash instead of overwriting it, which directly tests the mutated condition."}
+{"ts":"2026-12-23T18:26:38.402Z","event":"step","repo":"ufo","mutation":"f430351d168c","step":"commit"}
+{"ts":"2026-12-23T18:26:38.864Z","event":"result","repo":"ufo","mutation":"f430351d168c","at":"src/utils.ts:644","status":"repaired","commit":"78250c97fee172abfaf1e82c64811ca37bc40439"}
+{"ts":"2026-12-23T18:26:39.018Z","event":"step","repo":"citty","mutation":"25d69c301b44","step":"mutate"}
+{"ts":"2026-12-23T18:26:39.263Z","event":"step","repo":"citty","mutation":"25d69c301b44","step":"test"}
+{"ts":"2026-12-23T18:26:40.357Z","event":"caught","repo":"citty","mutation":"25d69c301b44","ms":889,"timedOut":false}
+{"ts":"2026-12-23T18:26:40.635Z","event":"result","repo":"citty","mutation":"25d69c301b44","at":"src/usage.ts:113","status":"caught"}
+{"ts":"2026-12-23T18:26:40.759Z","event":"step","repo":"h3","mutation":"73aa99e62378","step":"mutate"}
+{"ts":"2026-12-23T18:26:41.051Z","event":"step","repo":"h3","mutation":"73aa99e62378","step":"test"}
+{"ts":"2026-12-23T18:26:46.338Z","event":"heartbeat","current":"h3 73aa99e62378","minutesLeft":30}
+{"ts":"2026-12-23T18:26:53.654Z","event":"caught","repo":"h3","mutation":"73aa99e62378","ms":12395,"timedOut":false}
+{"ts":"2026-12-23T18:26:54.412Z","event":"result","repo":"h3","mutation":"73aa99e62378","at":"src/response.ts:53","status":"caught"}
+{"ts":"2026-12-23T18:26:54.838Z","event":"step","repo":"ufo","mutation":"fbc57aa95c50","step":"mutate"}
+{"ts":"2026-12-23T18:26:55.501Z","event":"step","repo":"ufo","mutation":"fbc57aa95c50","step":"test"}
+{"ts":"2026-12-23T18:27:00.639Z","event":"missed","repo":"ufo","mutation":"fbc57aa95c50","ms":4576,"timedOut":false}
+{"ts":"2026-12-23T18:27:00.646Z","event":"step","repo":"ufo","mutation":"fbc57aa95c50","step":"repair1"}
+{"ts":"2026-12-23T18:27:29.318Z","event":"tirion","repo":"ufo","mutation":"fbc57aa95c50","attempt":1,"exit":0,"ms":27880,"timedOut":false,"changed":["test/resolve.test.ts"]}
+{"ts":"2026-12-23T18:27:29.379Z","event":"step","repo":"ufo","mutation":"fbc57aa95c50","step":"verify1"}
+{"ts":"2026-12-23T18:27:32.877Z","event":"step","repo":"ufo","mutation":"fbc57aa95c50","step":"review1"}
+{"ts":"2026-12-23T18:27:33.323Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":1,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 3000ms"}
+{"ts":"2026-12-23T18:27:36.473Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":2,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 6000ms"}

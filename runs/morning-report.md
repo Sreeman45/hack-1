@@ -1,13 +1,13 @@
 # Testimony morning report
 
-Updated 2026-12-23T18:22:45.782Z
+Updated 2026-12-23T18:26:54.670Z
 
 | Repo | Mutations | Tested | Caught by existing tests | Missed, now caught | Needs a human | Errors |
 |---|---|---|---|---|---|---|
-| citty | 320 | 282 | 231 | 38 | 13 | 0 |
+| citty | 320 | 286 | 235 | 38 | 13 | 0 |
 | cookie-es | 279 | 279 | 235 | 17 | 27 | 0 |
-| h3 | 3012 | 281 | 242 | 35 | 4 | 0 |
-| ufo | 312 | 282 | 249 | 22 | 11 | 0 |
+| h3 | 3012 | 286 | 247 | 35 | 4 | 0 |
+| ufo | 312 | 286 | 252 | 23 | 11 | 0 |
 
 ## Missed bugs, now caught
 
@@ -12321,6 +12321,106 @@ Full suite on the original:
       Tests  496 passed (496)
    Start at  19:10:28
    Duration  912ms (transform 1.39s, setup 0ms, import 4.01s, tests 165ms, environment 2ms)
+````
+
+### ufo `src/utils.ts:644` comparison (f430351d168c)
+
+Commit `78250c97fee172abfaf1e82c64811ca37bc40439` on `testimony/repairs`. Attempts: 1. Reviewed by google:gemini-3.5-flash-lite: The test correctly checks that passing an empty hash (#) retains the previous hash instead of overwriting it, which directly tests the mutated condition.
+
+The bug:
+
+````diff
+diff --git a/src/utils.ts b/src/utils.ts
+index ea98aba..9edcbde 100644
+--- a/src/utils.ts
++++ b/src/utils.ts
+@@ -641,7 +641,7 @@ export function resolveURL(base = "", ...inputs: string[]): string {
+     }
+ 
+     // Override hash
+-    if (urlSegment.hash && urlSegment.hash !== "#") {
++    if (urlSegment.hash && urlSegment.hash === "#") {
+       url.hash = urlSegment.hash;
+     }
+````
+
+The test that catches it:
+
+````diff
+diff --git a/test/resolve.test.ts b/test/resolve.test.ts
+index 42dba2c..0e1d907 100644
+--- a/test/resolve.test.ts
++++ b/test/resolve.test.ts
+@@ -12,6 +12,8 @@ describe("resolveURL", () => {
+     { input: ["/a?foo=bar#123", "b/", "c/"], out: "/a/b/c/?foo=bar#123" },
+     { input: ["http://foo.com", "a"], out: "http://foo.com/a" },
+     { input: ["a?x=1", "b?y=2&y=3&z=4"], out: "a/b?x=1&y=2&y=3&z=4" },
++    { input: ["/a#foo", "b#bar"], out: "/a/b#bar" },
++    { input: ["/a#foo", "b#"], out: "/a/b#foo" },
+   ])("$input -> $out", (t) => {
+     expect(resolveURL(...t.input)).toBe(t.out);
+   });
+````
+
+Passes on the original:
+
+````
+ RUN  v4.1.5 C:/Users/sreeman/Desktop/opensource/tirion/state/final/repos/ufo
+
+ ✓ test/resolve.test.ts (14 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Start at  23:56:25
+   Duration  493ms (transform 114ms, setup 0ms, import 305ms, tests 7ms, environment 0ms)
+````
+
+Fails on the bug:
+
+````
+AssertionError: expected '/a/b#foo' to be '/a/b#bar' // Object.is equality
+
+Expected: "/a/b#bar"
+Received: "/a/b#foo"
+
+ ❯ test/resolve.test.ts:18:36
+     16|     { input: ["/a#foo", "b#"], out: "/a/b#foo" },
+     17|   ])("$input -> $out", (t) => {
+     18|     expect(resolveURL(...t.input)).toBe(t.out);
+       |                                    ^
+     19|   });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  test/resolve.test.ts > resolveURL > [ '/a#foo', 'b#' ] -> '/a/b#foo'
+AssertionError: expected '/a/b#' to be '/a/b#foo' // Object.is equality
+
+Expected: "/a/b#foo"
+Received: "/a/b#"
+
+ ❯ test/resolve.test.ts:18:36
+     16|     { input: ["/a#foo", "b#"], out: "/a/b#foo" },
+     17|   ])("$input -> $out", (t) => {
+     18|     expect(resolveURL(...t.input)).toBe(t.out);
+       |                                    ^
+     19|   });
+     20|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+````
+
+Full suite on the original:
+
+````
+ ✓ test/normalize.test.ts (65 tests) 14ms
+ ✓ test/parse.test.ts (63 tests) 12ms
+ ✓ test/utilities.test.ts (114 tests) 16ms
+
+ Test Files  13 passed (13)
+      Tests  526 passed (526)
+   Start at  23:56:27
+   Duration  646ms (transform 1.22s, setup 0ms, import 3.41s, tests 120ms, environment 2ms)
 ````
 
 ### ufo `src/query.ts:62` logical (f699a94f2979)
