@@ -180,6 +180,17 @@ The queue leaves these out of [h3](https://github.com/h3js/h3)'s suite:
 
 A bug that only an excluded test would catch is therefore reported as missed.
 
+## What's next
+
+These are plans. None of them is built yet.
+
+- **A real notification instead of a file.** Today you have to open `morning-report.md`. Next, a short message should reach you in Slack, Discord or email when the run ends: how many missed bugs are now caught, what needs your decision, and a link to each one.
+- **Pull requests you can review.** Open one pull request per repository with the new tests, and show the bug and the proof beside each test. You would still decide what gets merged.
+- **A web page for the report.** Filter by repository, compare nights, and approve or reject a test with one click.
+- **Only what changed.** Plant bugs in the code changed that day, so large projects get useful results every night.
+- **Easier to start.** Publish it on npm, so one command sets it up, and run it on a schedule.
+- **More languages.** Go beyond JavaScript and TypeScript, starting with Python.
+
 ## Development
 
 ```bash
