@@ -6153,3 +6153,180 @@
 {"ts":"2026-12-23T18:14:19.320Z","event":"step","repo":"ufo","mutation":"50d1c65784a3","step":"test"}
 {"ts":"2026-12-23T18:14:20.639Z","event":"caught","repo":"ufo","mutation":"50d1c65784a3","ms":1087,"timedOut":false}
 {"ts":"2026-12-23T18:14:20.996Z","event":"result","repo":"ufo","mutation":"50d1c65784a3","at":"src/utils.ts:554","status":"caught"}
+{"ts":"2026-12-23T18:14:21.157Z","event":"step","repo":"citty","mutation":"99ae5989cc28","step":"mutate"}
+{"ts":"2026-12-23T18:14:21.435Z","event":"step","repo":"citty","mutation":"99ae5989cc28","step":"test"}
+{"ts":"2026-12-23T18:14:22.800Z","event":"caught","repo":"citty","mutation":"99ae5989cc28","ms":1184,"timedOut":false}
+{"ts":"2026-12-23T18:14:23.606Z","event":"result","repo":"citty","mutation":"99ae5989cc28","at":"src/usage.ts:100","status":"caught"}
+{"ts":"2026-12-23T18:14:24.014Z","event":"step","repo":"h3","mutation":"8c12e99bcaa2","step":"mutate"}
+{"ts":"2026-12-23T18:14:24.700Z","event":"step","repo":"h3","mutation":"8c12e99bcaa2","step":"test"}
+{"ts":"2026-12-23T18:14:36.400Z","event":"caught","repo":"h3","mutation":"8c12e99bcaa2","ms":11127,"timedOut":false}
+{"ts":"2026-12-23T18:14:37.302Z","event":"result","repo":"h3","mutation":"8c12e99bcaa2","at":"src/middleware.ts:181","status":"caught"}
+{"ts":"2026-12-23T18:14:37.709Z","event":"step","repo":"cookie-es","mutation":"32e9287d7dd1","step":"mutate"}
+{"ts":"2026-12-23T18:14:38.347Z","event":"step","repo":"cookie-es","mutation":"32e9287d7dd1","step":"test"}
+{"ts":"2026-12-23T18:14:46.224Z","event":"heartbeat","current":"cookie-es 32e9287d7dd1","minutesLeft":42}
+{"ts":"2026-12-23T18:15:46.229Z","event":"heartbeat","current":"cookie-es 32e9287d7dd1","minutesLeft":41}
+{"ts":"2026-12-23T18:15:47.000Z","event":"caught","repo":"cookie-es","mutation":"32e9287d7dd1","ms":68191,"timedOut":true}
+{"ts":"2026-12-23T18:15:47.282Z","event":"result","repo":"cookie-es","mutation":"32e9287d7dd1","at":"src/set-cookie/split.ts:74","status":"caught"}
+{"ts":"2026-12-23T18:15:47.399Z","event":"step","repo":"ufo","mutation":"4b1c506ae470","step":"mutate"}
+{"ts":"2026-12-23T18:15:47.659Z","event":"step","repo":"ufo","mutation":"4b1c506ae470","step":"test"}
+{"ts":"2026-12-23T18:15:48.976Z","event":"caught","repo":"ufo","mutation":"4b1c506ae470","ms":1091,"timedOut":false}
+{"ts":"2026-12-23T18:15:49.317Z","event":"result","repo":"ufo","mutation":"4b1c506ae470","at":"src/utils.ts:569","status":"caught"}
+{"ts":"2026-12-23T18:15:49.426Z","event":"step","repo":"citty","mutation":"5b96c43c4732","step":"mutate"}
+{"ts":"2026-12-23T18:15:49.667Z","event":"step","repo":"citty","mutation":"5b96c43c4732","step":"test"}
+{"ts":"2026-12-23T18:15:50.687Z","event":"caught","repo":"citty","mutation":"5b96c43c4732","ms":834,"timedOut":false}
+{"ts":"2026-12-23T18:15:50.993Z","event":"result","repo":"citty","mutation":"5b96c43c4732","at":"src/usage.ts:101","status":"caught"}
+{"ts":"2026-12-23T18:15:51.152Z","event":"step","repo":"h3","mutation":"7daf9e1e2b28","step":"mutate"}
+{"ts":"2026-12-23T18:15:51.428Z","event":"step","repo":"h3","mutation":"7daf9e1e2b28","step":"test"}
+{"ts":"2026-12-23T18:15:56.634Z","event":"caught","repo":"h3","mutation":"7daf9e1e2b28","ms":4920,"timedOut":false}
+{"ts":"2026-12-23T18:15:57.149Z","event":"result","repo":"h3","mutation":"7daf9e1e2b28","at":"src/middleware.ts:181","status":"caught"}
+{"ts":"2026-12-23T18:15:57.281Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"mutate"}
+{"ts":"2026-12-23T18:15:57.573Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"test"}
+{"ts":"2026-12-23T18:15:58.829Z","event":"missed","repo":"cookie-es","mutation":"dc1e73b1bd29","ms":1064,"timedOut":false}
+{"ts":"2026-12-23T18:15:58.832Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"repair1"}
+{"ts":"2026-12-23T18:16:23.832Z","event":"tirion","repo":"cookie-es","mutation":"dc1e73b1bd29","attempt":1,"exit":0,"ms":24682,"timedOut":false,"changed":["test/split-cookies-string.test.ts"]}
+{"ts":"2026-12-23T18:16:23.917Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"verify1"}
+{"ts":"2026-12-23T18:16:27.313Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"review1"}
+{"ts":"2026-12-23T18:16:28.056Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":1,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 3000ms"}
+{"ts":"2026-12-23T18:16:31.221Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":2,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 6000ms"}
+{"ts":"2026-12-23T18:16:37.532Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":3,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"next model"}
+{"ts":"2026-12-23T18:16:38.563Z","event":"review","repo":"cookie-es","mutation":"dc1e73b1bd29","attempt":1,"model":"google:gemini-3.5-flash-lite","changesBehavior":true,"brittle":false,"reason":"The test correctly targets a change in cookie string splitting behavior when encountering consecutive commas."}
+{"ts":"2026-12-23T18:16:38.611Z","event":"step","repo":"cookie-es","mutation":"dc1e73b1bd29","step":"commit"}
+{"ts":"2026-12-23T18:16:39.261Z","event":"result","repo":"cookie-es","mutation":"dc1e73b1bd29","at":"src/set-cookie/split.ts:74","status":"repaired","commit":"80ce11d144f9657dfe465ea7b94f0fe68ad6bf6a"}
+{"ts":"2026-12-23T18:16:39.412Z","event":"step","repo":"ufo","mutation":"20b330b03d3c","step":"mutate"}
+{"ts":"2026-12-23T18:16:39.726Z","event":"step","repo":"ufo","mutation":"20b330b03d3c","step":"test"}
+{"ts":"2026-12-23T18:16:41.125Z","event":"caught","repo":"ufo","mutation":"20b330b03d3c","ms":1166,"timedOut":false}
+{"ts":"2026-12-23T18:16:41.523Z","event":"result","repo":"ufo","mutation":"20b330b03d3c","at":"src/utils.ts:572","status":"caught"}
+{"ts":"2026-12-23T18:16:41.680Z","event":"step","repo":"citty","mutation":"9471df584054","step":"mutate"}
+{"ts":"2026-12-23T18:16:41.953Z","event":"step","repo":"citty","mutation":"9471df584054","step":"test"}
+{"ts":"2026-12-23T18:16:43.063Z","event":"caught","repo":"citty","mutation":"9471df584054","ms":894,"timedOut":false}
+{"ts":"2026-12-23T18:16:43.362Z","event":"result","repo":"citty","mutation":"9471df584054","at":"src/usage.ts:104","status":"caught"}
+{"ts":"2026-12-23T18:16:43.491Z","event":"step","repo":"h3","mutation":"8195a0e2576c","step":"mutate"}
+{"ts":"2026-12-23T18:16:43.828Z","event":"step","repo":"h3","mutation":"8195a0e2576c","step":"test"}
+{"ts":"2026-12-23T18:16:46.229Z","event":"heartbeat","current":"h3 8195a0e2576c","minutesLeft":40}
+{"ts":"2026-12-23T18:16:49.607Z","event":"caught","repo":"h3","mutation":"8195a0e2576c","ms":5589,"timedOut":false}
+{"ts":"2026-12-23T18:16:50.030Z","event":"result","repo":"h3","mutation":"8195a0e2576c","at":"src/middleware.ts:183","status":"caught"}
+{"ts":"2026-12-23T18:16:50.178Z","event":"step","repo":"cookie-es","mutation":"4c3e9d12f023","step":"mutate"}
+{"ts":"2026-12-23T18:16:50.456Z","event":"step","repo":"cookie-es","mutation":"4c3e9d12f023","step":"test"}
+{"ts":"2026-12-23T18:16:51.645Z","event":"caught","repo":"cookie-es","mutation":"4c3e9d12f023","ms":1009,"timedOut":false}
+{"ts":"2026-12-23T18:16:51.963Z","event":"result","repo":"cookie-es","mutation":"4c3e9d12f023","at":"src/set-cookie/split.ts:77","status":"caught"}
+{"ts":"2026-12-23T18:16:52.101Z","event":"step","repo":"ufo","mutation":"55409065c9e7","step":"mutate"}
+{"ts":"2026-12-23T18:16:52.357Z","event":"step","repo":"ufo","mutation":"55409065c9e7","step":"test"}
+{"ts":"2026-12-23T18:16:53.753Z","event":"caught","repo":"ufo","mutation":"55409065c9e7","ms":1191,"timedOut":false}
+{"ts":"2026-12-23T18:16:54.197Z","event":"result","repo":"ufo","mutation":"55409065c9e7","at":"src/utils.ts:573","status":"caught"}
+{"ts":"2026-12-23T18:16:54.324Z","event":"step","repo":"citty","mutation":"d3db90698c9c","step":"mutate"}
+{"ts":"2026-12-23T18:16:54.591Z","event":"step","repo":"citty","mutation":"d3db90698c9c","step":"test"}
+{"ts":"2026-12-23T18:16:55.798Z","event":"caught","repo":"citty","mutation":"d3db90698c9c","ms":1014,"timedOut":false}
+{"ts":"2026-12-23T18:16:56.101Z","event":"result","repo":"citty","mutation":"d3db90698c9c","at":"src/usage.ts:104","status":"caught"}
+{"ts":"2026-12-23T18:16:56.221Z","event":"step","repo":"h3","mutation":"f249758680ab","step":"mutate"}
+{"ts":"2026-12-23T18:16:56.593Z","event":"step","repo":"h3","mutation":"f249758680ab","step":"test"}
+{"ts":"2026-12-23T18:17:04.526Z","event":"caught","repo":"h3","mutation":"f249758680ab","ms":7524,"timedOut":false}
+{"ts":"2026-12-23T18:17:04.953Z","event":"result","repo":"h3","mutation":"f249758680ab","at":"src/middleware.ts:185","status":"caught"}
+{"ts":"2026-12-23T18:17:05.143Z","event":"step","repo":"cookie-es","mutation":"333d6ba0ac9b","step":"mutate"}
+{"ts":"2026-12-23T18:17:05.444Z","event":"step","repo":"cookie-es","mutation":"333d6ba0ac9b","step":"test"}
+{"ts":"2026-12-23T18:17:06.698Z","event":"caught","repo":"cookie-es","mutation":"333d6ba0ac9b","ms":1058,"timedOut":false}
+{"ts":"2026-12-23T18:17:07.015Z","event":"result","repo":"cookie-es","mutation":"333d6ba0ac9b","at":"src/set-cookie/split.ts:81","status":"caught"}
+{"ts":"2026-12-23T18:17:07.155Z","event":"step","repo":"ufo","mutation":"90508e00b05a","step":"mutate"}
+{"ts":"2026-12-23T18:17:07.442Z","event":"step","repo":"ufo","mutation":"90508e00b05a","step":"test"}
+{"ts":"2026-12-23T18:17:09.735Z","event":"caught","repo":"ufo","mutation":"90508e00b05a","ms":2075,"timedOut":false}
+{"ts":"2026-12-23T18:17:10.420Z","event":"result","repo":"ufo","mutation":"90508e00b05a","at":"src/utils.ts:575","status":"caught"}
+{"ts":"2026-12-23T18:17:10.830Z","event":"step","repo":"citty","mutation":"0b3b0895f396","step":"mutate"}
+{"ts":"2026-12-23T18:17:11.399Z","event":"step","repo":"citty","mutation":"0b3b0895f396","step":"test"}
+{"ts":"2026-12-23T18:17:15.075Z","event":"caught","repo":"citty","mutation":"0b3b0895f396","ms":3138,"timedOut":false}
+{"ts":"2026-12-23T18:17:15.820Z","event":"result","repo":"citty","mutation":"0b3b0895f396","at":"src/usage.ts:104","status":"caught"}
+{"ts":"2026-12-23T18:17:16.233Z","event":"step","repo":"h3","mutation":"efd285a0603e","step":"mutate"}
+{"ts":"2026-12-23T18:17:16.906Z","event":"step","repo":"h3","mutation":"efd285a0603e","step":"test"}
+{"ts":"2026-12-23T18:17:39.725Z","event":"caught","repo":"h3","mutation":"efd285a0603e","ms":22323,"timedOut":false}
+{"ts":"2026-12-23T18:17:40.035Z","event":"result","repo":"h3","mutation":"efd285a0603e","at":"src/middleware.ts:192","status":"caught"}
+{"ts":"2026-12-23T18:17:40.181Z","event":"step","repo":"cookie-es","mutation":"0ed1ee85fdc7","step":"mutate"}
+{"ts":"2026-12-23T18:17:40.476Z","event":"step","repo":"cookie-es","mutation":"0ed1ee85fdc7","step":"test"}
+{"ts":"2026-12-23T18:17:41.571Z","event":"missed","repo":"cookie-es","mutation":"0ed1ee85fdc7","ms":899,"timedOut":false}
+{"ts":"2026-12-23T18:17:41.573Z","event":"step","repo":"cookie-es","mutation":"0ed1ee85fdc7","step":"repair1"}
+{"ts":"2026-12-23T18:17:46.241Z","event":"heartbeat","current":"cookie-es 0ed1ee85fdc7","minutesLeft":39}
+{"ts":"2026-12-23T18:17:54.352Z","event":"tirion","repo":"cookie-es","mutation":"0ed1ee85fdc7","attempt":1,"exit":0,"ms":12448,"timedOut":false,"changed":[]}
+{"ts":"2026-12-23T18:17:54.354Z","event":"step","repo":"cookie-es","mutation":"0ed1ee85fdc7","step":"verify1"}
+{"ts":"2026-12-23T18:17:54.606Z","event":"step","repo":"cookie-es","mutation":"0ed1ee85fdc7","step":"review1"}
+{"ts":"2026-12-23T18:17:54.990Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":1,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 3000ms"}
+{"ts":"2026-12-23T18:17:58.141Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":2,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 6000ms"}
+{"ts":"2026-12-23T18:18:04.352Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":3,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"next model"}
+{"ts":"2026-12-23T18:18:05.318Z","event":"review","repo":"cookie-es","mutation":"0ed1ee85fdc7","attempt":1,"model":"google:gemini-3.5-flash-lite","changesBehavior":false,"brittle":false,"reason":"The mutation changes the condition to always be true because `pos >= cookiesString.length` is guaranteed to be true when the loop terminates, making `cookiesSeparatorFound` irrelevant and rendering the behavior identical."}
+{"ts":"2026-12-23T18:18:05.601Z","event":"result","repo":"cookie-es","mutation":"0ed1ee85fdc7","at":"src/set-cookie/split.ts:81","status":"needs_human","reason":"Reviewer: the mutation does not change behavior. The mutation changes the condition to always be true because `pos >= cookiesString.length` is guaranteed to be true when the loop terminates, making `cookiesSeparatorFound` irrelevant and rendering the behavior identical."}
+{"ts":"2026-12-23T18:18:05.752Z","event":"step","repo":"ufo","mutation":"9cbb83e10fb8","step":"mutate"}
+{"ts":"2026-12-23T18:18:06.004Z","event":"step","repo":"ufo","mutation":"9cbb83e10fb8","step":"test"}
+{"ts":"2026-12-23T18:18:07.355Z","event":"caught","repo":"ufo","mutation":"9cbb83e10fb8","ms":1173,"timedOut":false}
+{"ts":"2026-12-23T18:18:07.730Z","event":"result","repo":"ufo","mutation":"9cbb83e10fb8","at":"src/utils.ts:575","status":"caught"}
+{"ts":"2026-12-23T18:18:07.916Z","event":"step","repo":"citty","mutation":"afe5526f49d0","step":"mutate"}
+{"ts":"2026-12-23T18:18:08.296Z","event":"step","repo":"citty","mutation":"afe5526f49d0","step":"test"}
+{"ts":"2026-12-23T18:18:09.327Z","event":"caught","repo":"citty","mutation":"afe5526f49d0","ms":797,"timedOut":false}
+{"ts":"2026-12-23T18:18:09.581Z","event":"result","repo":"citty","mutation":"afe5526f49d0","at":"src/usage.ts:104","status":"caught"}
+{"ts":"2026-12-23T18:18:09.695Z","event":"step","repo":"h3","mutation":"b0f594765c97","step":"mutate"}
+{"ts":"2026-12-23T18:18:09.970Z","event":"step","repo":"h3","mutation":"b0f594765c97","step":"test"}
+{"ts":"2026-12-23T18:18:14.738Z","event":"caught","repo":"h3","mutation":"b0f594765c97","ms":4548,"timedOut":false}
+{"ts":"2026-12-23T18:18:15.030Z","event":"result","repo":"h3","mutation":"b0f594765c97","at":"src/middleware.ts:192","status":"caught"}
+{"ts":"2026-12-23T18:18:15.145Z","event":"step","repo":"cookie-es","mutation":"a99b6595d2c9","step":"mutate"}
+{"ts":"2026-12-23T18:18:15.395Z","event":"step","repo":"cookie-es","mutation":"a99b6595d2c9","step":"test"}
+{"ts":"2026-12-23T18:18:16.478Z","event":"caught","repo":"cookie-es","mutation":"a99b6595d2c9","ms":867,"timedOut":false}
+{"ts":"2026-12-23T18:18:16.720Z","event":"result","repo":"cookie-es","mutation":"a99b6595d2c9","at":"src/set-cookie/split.ts:81","status":"caught"}
+{"ts":"2026-12-23T18:18:16.843Z","event":"step","repo":"ufo","mutation":"a34fa2a37614","step":"mutate"}
+{"ts":"2026-12-23T18:18:17.100Z","event":"step","repo":"ufo","mutation":"a34fa2a37614","step":"test"}
+{"ts":"2026-12-23T18:18:18.357Z","event":"caught","repo":"ufo","mutation":"a34fa2a37614","ms":1066,"timedOut":false}
+{"ts":"2026-12-23T18:18:18.723Z","event":"result","repo":"ufo","mutation":"a34fa2a37614","at":"src/utils.ts:618","status":"caught"}
+{"ts":"2026-12-23T18:18:18.829Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"mutate"}
+{"ts":"2026-12-23T18:18:19.098Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"test"}
+{"ts":"2026-12-23T18:18:20.098Z","event":"missed","repo":"citty","mutation":"2cc725bc5717","ms":809,"timedOut":false}
+{"ts":"2026-12-23T18:18:20.100Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"repair1"}
+{"ts":"2026-12-23T18:18:46.261Z","event":"heartbeat","current":"citty 2cc725bc5717","minutesLeft":38}
+{"ts":"2026-12-23T18:18:50.019Z","event":"tirion","repo":"citty","mutation":"2cc725bc5717","attempt":1,"exit":0,"ms":29462,"timedOut":false,"changed":["test/usage.test.ts"]}
+{"ts":"2026-12-23T18:18:50.151Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"verify1"}
+{"ts":"2026-12-23T18:18:58.908Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"review1"}
+{"ts":"2026-12-23T18:18:59.565Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":1,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 3000ms"}
+{"ts":"2026-12-23T18:19:02.720Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":2,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"retry in 6000ms"}
+{"ts":"2026-12-23T18:19:08.894Z","event":"reviewer_failed","model":"google:gemini-3-flash-preview","attempt":3,"reason":"Model provider google:gemini-3-flash-preview failed: 429 [{\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current us","next":"next model"}
+{"ts":"2026-12-23T18:19:10.055Z","event":"review","repo":"citty","mutation":"2cc725bc5717","attempt":1,"model":"google:gemini-3.5-flash-lite","changesBehavior":true,"brittle":false,"reason":"The test correctly verifies that a single positional argument triggers the [OPTIONS] placeholder in the usage string, which fails under the mutated code requiring more than one positional line."}
+{"ts":"2026-12-23T18:19:10.155Z","event":"step","repo":"citty","mutation":"2cc725bc5717","step":"commit"}
+{"ts":"2026-12-23T18:19:11.336Z","event":"result","repo":"citty","mutation":"2cc725bc5717","at":"src/usage.ts:104","status":"repaired","commit":"8d61efaf0c0ad6dc603590e188d4f408c6561b55"}
+{"ts":"2026-12-23T18:19:11.767Z","event":"step","repo":"h3","mutation":"982f2bd796db","step":"mutate"}
+{"ts":"2026-12-23T18:19:12.473Z","event":"step","repo":"h3","mutation":"982f2bd796db","step":"test"}
+{"ts":"2026-12-23T18:19:44.450Z","event":"caught","repo":"h3","mutation":"982f2bd796db","ms":31444,"timedOut":false}
+{"ts":"2026-12-23T18:19:45.206Z","event":"result","repo":"h3","mutation":"982f2bd796db","at":"src/middleware.ts:192","status":"caught"}
+{"ts":"2026-12-23T18:19:45.613Z","event":"step","repo":"cookie-es","mutation":"9923d08feafb","step":"mutate"}
+{"ts":"2026-12-23T18:19:46.273Z","event":"heartbeat","current":"cookie-es 9923d08feafb","minutesLeft":37}
+{"ts":"2026-12-23T18:19:46.301Z","event":"step","repo":"cookie-es","mutation":"9923d08feafb","step":"test"}
+{"ts":"2026-12-23T18:19:49.960Z","event":"caught","repo":"cookie-es","mutation":"9923d08feafb","ms":3063,"timedOut":false}
+{"ts":"2026-12-23T18:19:50.597Z","event":"result","repo":"cookie-es","mutation":"9923d08feafb","at":"src/set-cookie/split.ts:82","status":"caught"}
+{"ts":"2026-12-23T18:19:51.048Z","event":"step","repo":"ufo","mutation":"51138fac94b2","step":"mutate"}
+{"ts":"2026-12-23T18:19:51.806Z","event":"step","repo":"ufo","mutation":"51138fac94b2","step":"test"}
+{"ts":"2026-12-23T18:19:56.652Z","event":"caught","repo":"ufo","mutation":"51138fac94b2","ms":4304,"timedOut":false}
+{"ts":"2026-12-23T18:19:57.370Z","event":"result","repo":"ufo","mutation":"51138fac94b2","at":"src/utils.ts:619","status":"caught"}
+{"ts":"2026-12-23T18:19:57.785Z","event":"step","repo":"citty","mutation":"881b3437f4c8","step":"mutate"}
+{"ts":"2026-12-23T18:19:58.435Z","event":"step","repo":"citty","mutation":"881b3437f4c8","step":"test"}
+{"ts":"2026-12-23T18:20:02.439Z","event":"caught","repo":"citty","mutation":"881b3437f4c8","ms":3424,"timedOut":false}
+{"ts":"2026-12-23T18:20:03.104Z","event":"result","repo":"citty","mutation":"881b3437f4c8","at":"src/usage.ts:105","status":"caught"}
+{"ts":"2026-12-23T18:20:03.529Z","event":"step","repo":"h3","mutation":"1fcda23c128f","step":"mutate"}
+{"ts":"2026-12-23T18:20:04.268Z","event":"step","repo":"h3","mutation":"1fcda23c128f","step":"test"}
+{"ts":"2026-12-23T18:20:38.061Z","event":"caught","repo":"h3","mutation":"1fcda23c128f","ms":33260,"timedOut":false}
+{"ts":"2026-12-23T18:20:38.772Z","event":"result","repo":"h3","mutation":"1fcda23c128f","at":"src/middleware.ts:192","status":"caught"}
+{"ts":"2026-12-23T18:20:39.219Z","event":"step","repo":"ufo","mutation":"1fe9ef8c3b2f","step":"mutate"}
+{"ts":"2026-12-23T18:20:39.880Z","event":"step","repo":"ufo","mutation":"1fe9ef8c3b2f","step":"test"}
+{"ts":"2026-12-23T18:20:44.940Z","event":"caught","repo":"ufo","mutation":"1fe9ef8c3b2f","ms":4509,"timedOut":false}
+{"ts":"2026-12-23T18:20:45.615Z","event":"result","repo":"ufo","mutation":"1fe9ef8c3b2f","at":"src/utils.ts:627","status":"caught"}
+{"ts":"2026-12-23T18:20:46.025Z","event":"step","repo":"citty","mutation":"1ee376a3a139","step":"mutate"}
+{"ts":"2026-12-23T18:20:46.281Z","event":"heartbeat","current":"citty 1ee376a3a139","minutesLeft":36}
+{"ts":"2026-12-23T18:20:46.596Z","event":"step","repo":"citty","mutation":"1ee376a3a139","step":"test"}
+{"ts":"2026-12-23T18:20:50.241Z","event":"caught","repo":"citty","mutation":"1ee376a3a139","ms":3154,"timedOut":false}
+{"ts":"2026-12-23T18:20:50.874Z","event":"result","repo":"citty","mutation":"1ee376a3a139","at":"src/usage.ts:107","status":"caught"}
+{"ts":"2026-12-23T18:20:51.251Z","event":"step","repo":"h3","mutation":"f61edd206766","step":"mutate"}
+{"ts":"2026-12-23T18:20:51.872Z","event":"step","repo":"h3","mutation":"f61edd206766","step":"test"}
+{"ts":"2026-12-23T18:21:46.297Z","event":"heartbeat","current":"h3 f61edd206766","minutesLeft":35}
+{"ts":"2026-12-23T18:22:41.706Z","event":"caught","repo":"h3","mutation":"f61edd206766","ms":109352,"timedOut":true}
+{"ts":"2026-12-23T18:22:42.045Z","event":"result","repo":"h3","mutation":"f61edd206766","at":"src/response.ts:24","status":"caught"}
+{"ts":"2026-12-23T18:22:42.212Z","event":"step","repo":"ufo","mutation":"43b5fc4b8dfd","step":"mutate"}
+{"ts":"2026-12-23T18:22:42.466Z","event":"step","repo":"ufo","mutation":"43b5fc4b8dfd","step":"test"}
+{"ts":"2026-12-23T18:22:43.634Z","event":"caught","repo":"ufo","mutation":"43b5fc4b8dfd","ms":982,"timedOut":false}
+{"ts":"2026-12-23T18:22:43.965Z","event":"result","repo":"ufo","mutation":"43b5fc4b8dfd","at":"src/utils.ts:627","status":"caught"}
+{"ts":"2026-12-23T18:22:44.120Z","event":"step","repo":"citty","mutation":"d97afa2ab133","step":"mutate"}
+{"ts":"2026-12-23T18:22:44.409Z","event":"step","repo":"citty","mutation":"d97afa2ab133","step":"test"}
+{"ts":"2026-12-23T18:22:45.448Z","event":"caught","repo":"citty","mutation":"d97afa2ab133","ms":845,"timedOut":false}
+{"ts":"2026-12-23T18:22:45.722Z","event":"result","repo":"citty","mutation":"d97afa2ab133","at":"src/usage.ts:107","status":"caught"}
+{"ts":"2026-12-23T18:22:45.846Z","event":"step","repo":"h3","mutation":"e101a5a93931","step":"mutate"}
+{"ts":"2026-12-23T18:22:46.159Z","event":"step","repo":"h3","mutation":"e101a5a93931","step":"test"}
+{"ts":"2026-12-23T18:22:46.301Z","event":"heartbeat","current":"h3 e101a5a93931","minutesLeft":34}

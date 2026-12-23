@@ -71,7 +71,7 @@ Testimony never pushes or opens a pull request. You decide what gets merged.
 
 ## Overnight run
 
-See the [morning report](results/morning-report.md) and the [full log](results/run.jsonl).
+See the [morning report](runs/morning-report.md) and the [full log](runs/run.jsonl).
 
 - Started at 5:57:08 PM IST on 23 December 2026 on four open-source projects: ufo, citty, h3 and cookie-es. Unattended, with one start and no restarts.
 - **Standby:** Windows went into standby from about 10:31 to 10:46 PM IST. The run paused and continued by itself, so active time is about 15 minutes less than elapsed time.

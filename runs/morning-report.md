@@ -1,13 +1,13 @@
 # Testimony morning report
 
-Updated 2026-12-23T18:14:21.059Z
+Updated 2026-12-23T18:22:45.782Z
 
 | Repo | Mutations | Tested | Caught by existing tests | Missed, now caught | Needs a human | Errors |
 |---|---|---|---|---|---|---|
-| citty | 320 | 272 | 222 | 37 | 13 | 0 |
-| cookie-es | 279 | 272 | 230 | 16 | 26 | 0 |
-| h3 | 3012 | 272 | 233 | 35 | 4 | 0 |
-| ufo | 312 | 273 | 240 | 22 | 11 | 0 |
+| citty | 320 | 282 | 231 | 38 | 13 | 0 |
+| cookie-es | 279 | 279 | 235 | 17 | 27 | 0 |
+| h3 | 3012 | 281 | 242 | 35 | 4 | 0 |
+| ufo | 312 | 282 | 249 | 22 | 11 | 0 |
 
 ## Missed bugs, now caught
 
@@ -665,6 +665,124 @@ Full suite on the original:
 Type Errors  no errors
    Start at  20:31:28
    Duration  639ms (transform 453ms, setup 0ms, import 1.24s, tests 285ms, environment 1ms)
+````
+
+### citty `src/usage.ts:104` boundary number (2cc725bc5717)
+
+Commit `8d61efaf0c0ad6dc603590e188d4f408c6561b55` on `testimony/repairs`. Attempts: 1. Reviewed by google:gemini-3.5-flash-lite: The test correctly verifies that a single positional argument triggers the [OPTIONS] placeholder in the usage string, which fails under the mutated code requiring more than one positional line.
+
+The bug:
+
+````diff
+diff --git a/src/usage.ts b/src/usage.ts
+index dbb5dfb..b510847 100644
+--- a/src/usage.ts
++++ b/src/usage.ts
+@@ -101,7 +101,7 @@ export async function renderUsage<T extends ArgsDef = ArgsDef>(
+     "",
+   );
+ 
+-  const hasOptions = argLines.length > 0 || posLines.length > 0;
++  const hasOptions = argLines.length > 0 || posLines.length > 1;
+   usageLines.push(
+     `${colors.underline(colors.bold("USAGE"))} ${colors.cyan(
+       `${commandName}${hasOptions ? " [OPTIONS]" : ""} ${usageLine.join(" ")}`,
+````
+
+The test that catches it:
+
+````diff
+diff --git a/test/usage.test.ts b/test/usage.test.ts
+index 3e669fe..922ff5f 100644
+--- a/test/usage.test.ts
++++ b/test/usage.test.ts
+@@ -172,6 +172,25 @@ describe("usage", () => {
+     expect(usage).not.toContain("(Required)");
+   });
+ 
++  it("renders the options placeholder for a single positional argument", async () => {
++    const command = defineCommand({
++      meta: {
++        name: "Commander",
++        description: "A command",
++      },
++      args: {
++        foo: {
++          type: "positional",
++          description: "A foo",
++        },
++      },
++    });
++
++    const usage = await renderUsage(command);
++
++    expect(usage).toContain("USAGE Commander [OPTIONS] <FOO>");
++  });
++
+   it('renders arguments hints when "valueHint" is provided', async () => {
+     const command = defineCommand({
+       meta: {
+````
+
+Passes on the original:
+
+````
+
+ ✓ test/usage.test.ts (15 tests) 51ms
+
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+Type Errors  no errors
+   Start at  23:48:51
+   Duration  1.02s (transform 251ms, setup 0ms, import 468ms, tests 51ms, environment 0ms)
+````
+
+Fails on the bug:
+
+````
+Testing types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/usage.test.ts > usage > renders the options placeholder for a single positional argument
+AssertionError: expected 'A command (Commander)\n\nUSAGE Comman…' to contain 'USAGE Commander [OPTIONS] <FOO>'
+
+- Expected
++ Received
+
+- USAGE Commander [OPTIONS] <FOO>
++ A command (Commander)
++
++ USAGE Commander <FOO>
++
++ ARGUMENTS
++
++   FOO    A foo (Required)
++
+
+ ❯ test/usage.test.ts:191:19
+    189|     const usage = await renderUsage(command);
+    190|
+    191|     expect(usage).toContain("USAGE Commander [OPTIONS] <FOO>");
+       |                   ^
+    192|   });
+    193|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+````
+
+Full suite on the original:
+
+````
+ ✓ test/parser.test.ts (23 tests) 73ms
+ ✓ test/main.test.ts (48 tests) 107ms
+
+ Test Files  7 passed (7)
+      Tests  156 passed | 1 expected fail (157)
+Type Errors  no errors
+   Start at  23:48:56
+   Duration  2.02s (transform 1.67s, setup 0ms, import 2.67s, tests 759ms, environment 6ms)
 ````
 
 ### citty `src/command.ts:142` arithmetic (376b649358af)
@@ -5831,6 +5949,110 @@ Full suite on the original:
       Tests  140 passed (140)
    Start at  19:22:21
    Duration  421ms (transform 215ms, setup 0ms, import 616ms, tests 41ms, environment 0ms)
+````
+
+### cookie-es `src/set-cookie/split.ts:74` boundary number (dc1e73b1bd29)
+
+Commit `80ce11d144f9657dfe465ea7b94f0fe68ad6bf6a` on `testimony/repairs`. Attempts: 1. Reviewed by google:gemini-3.5-flash-lite: The test correctly targets a change in cookie string splitting behavior when encountering consecutive commas.
+
+The bug:
+
+````diff
+diff --git a/src/set-cookie/split.ts b/src/set-cookie/split.ts
+index 21a458f..e351596 100644
+--- a/src/set-cookie/split.ts
++++ b/src/set-cookie/split.ts
+@@ -71,7 +71,7 @@ export function splitSetCookieString(cookiesString: string | string[]): string[]
+         } else {
+           // in param ',' or param separator ';',
+           // we continue from that comma
+-          pos = lastComma + 1;
++          pos = lastComma + 2;
+         }
+       } else {
+         pos += 1;
+````
+
+The test that catches it:
+
+````diff
+diff --git a/test/split-cookies-string.test.ts b/test/split-cookies-string.test.ts
+index 4d096b6..0882fa0 100644
+--- a/test/split-cookies-string.test.ts
++++ b/test/split-cookies-string.test.ts
+@@ -192,6 +192,11 @@ describe("splitSetCookieString", function () {
+     expect(actual).toStrictEqual(["a=1", "b=2"]);
+   });
+ 
++  it("should split at the second of two consecutive commas", function () {
++    const actual = splitSetCookieString("a=1,,b=2");
++    expect(actual).toStrictEqual(["a=1,", "b=2"]);
++  });
++
+   it("should return empty array for non-string input", function () {
+     // @ts-expect-error testing invalid input
+     expect(splitSetCookieString(123)).toStrictEqual([]);
+````
+
+Passes on the original:
+
+````
+ RUN  v4.1.2 C:/Users/sreeman/Desktop/opensource/tirion/state/final/repos/cookie-es
+
+ ✓ test/split-cookies-string.test.ts (28 tests) 7ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  23:46:24
+   Duration  381ms (transform 79ms, setup 0ms, import 220ms, tests 7ms, environment 0ms)
+````
+
+Fails on the bug:
+
+````
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  23:46:25
+   Duration  353ms (transform 70ms, setup 0ms, import 179ms, tests 10ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  test/split-cookies-string.test.ts > splitSetCookieString > should split at the second of two consecutive commas
+AssertionError: expected [ 'a=1,,b=2' ] to strictly equal [ 'a=1,', 'b=2' ]
+
+- Expected
++ Received
+
+  [
+-   "a=1,",
+-   "b=2",
++   "a=1,,b=2",
+  ]
+
+ ❯ test/split-cookies-string.test.ts:197:20
+    195|   it("should split at the second of two consecutive commas", function …
+    196|     const actual = splitSetCookieString("a=1,,b=2");
+    197|     expect(actual).toStrictEqual(["a=1,", "b=2"]);
+       |                    ^
+    198|   });
+    199|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+````
+
+Full suite on the original:
+
+````
+ ✓ test/split-cookies-string.test.ts (28 tests) 9ms
+ ✓ test/set-cookie-parser.test.ts (39 tests) 11ms
+ ✓ test/cookie-serialize.test.ts (66 tests) 21ms
+
+ Test Files  4 passed (4)
+      Tests  151 passed (151)
+   Start at  23:46:26
+   Duration  404ms (transform 256ms, setup 0ms, import 745ms, tests 51ms, environment 0ms)
 ````
 
 ### cookie-es `src/cookie/parse.ts:48` arithmetic (ec3a1cb96e8f)
@@ -12830,6 +13052,26 @@ index 670a3f3..9be40fc 100644
      const c = str.charCodeAt(i);
      if (c === 0x3b /* ; */) {
        _endIdx = i;
+````
+
+### cookie-es `src/set-cookie/split.ts:81` negated condition (0ed1ee85fdc7)
+
+Reviewer: the mutation does not change behavior. The mutation changes the condition to always be true because `pos >= cookiesString.length` is guaranteed to be true when the loop terminates, making `cookiesSeparatorFound` irrelevant and rendering the behavior identical.
+
+````diff
+diff --git a/src/set-cookie/split.ts b/src/set-cookie/split.ts
+index 21a458f..94e4b24 100644
+--- a/src/set-cookie/split.ts
++++ b/src/set-cookie/split.ts
+@@ -78,7 +78,7 @@ export function splitSetCookieString(cookiesString: string | string[]): string[]
+       }
+     }
+ 
+-    if (!cookiesSeparatorFound || pos >= cookiesString.length) {
++    if ((cookiesSeparatorFound) || pos >= cookiesString.length) {
+       cookiesStrings.push(cookiesString.slice(start));
+     }
+   }
 ````
 
 ### cookie-es `src/set-cookie/parse.ts:44` boundary number (1e404a584958)
