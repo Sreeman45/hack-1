@@ -77,18 +77,63 @@ See the [morning report](runs/morning-report.md) and the [full log](runs/run.jso
 - **Standby:** Windows went into standby from about 10:31 to 10:46 PM IST. The run paused and continued by itself, so active time is about 15 minutes less than elapsed time.
 - That standby made one h3 test time out (mutation `298ca2ab5782`), so its "caught" result is not reliable.
 
-## How to run it
+## Install
 
-You need Windows, Node 22.18 or later, Git, a signed-in Tirion and a Gemini API key. Testimony looks for Tirion in `TIRION_BIN`, then in `%LOCALAPPDATA%\Programs\tirion\tirion.exe`.
+You need Node 24, Git, [Tirion](https://github.com/tirioncode/tirion) and a [Gemini API key](https://aistudio.google.com/apikey).
+
+Testimony itself also runs on Node 22.18 or later, but h3 in `repos.json` needs Node 24 and is skipped without it.
+
+### macOS and Linux
+
+Tirion has no build for Intel Macs, so a Mac needs Apple silicon.
+
+```bash
+# 1. Tirion (about 290 MB). On Linux its installer needs gpg or gpgv.
+curl -fsSL https://raw.githubusercontent.com/tirioncode/tirion/main/install.sh | sh
+~/.local/bin/tirion auth login --setup     # choose a provider with Claude Opus 5.6
+
+# 2. Testimony
+git clone https://github.com/Sreeman45/hack-1.git testimony
+cd testimony
+npm ci --ignore-scripts
+
+# 3. Your Gemini key, for this terminal only
+export GEMINI_API_KEY="your-key"
+
+# 4. One tiny call to Tirion and one to Gemini
+node src/cli.ts check
+```
+
+### Windows (PowerShell)
+
+Install Tirion from its [releases page](https://github.com/tirioncode/tirion/releases) and sign in, then:
 
 ```powershell
+git clone https://github.com/Sreeman45/hack-1.git testimony
+cd testimony
 npm.cmd ci --ignore-scripts
-$env:GEMINI_API_KEY = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY', 'User')
-
-node src/cli.ts check                                                     # one tiny call to each side
-node src/cli.ts run --queue repos.json --state state/night --hours 6.5
-node src/cli.ts report --state state/night                                # rebuild the report
+$env:GEMINI_API_KEY = "your-key"
+node src/cli.ts check
 ```
+
+If Tirion is somewhere else, set `TIRION_BIN` to its full path. By default Testimony looks in `~/.local/bin/tirion`, or in `%LOCALAPPDATA%\Programs\tirion\tirion.exe` on Windows.
+
+## How to run it
+
+The commands are the same on every system:
+
+```bash
+node src/cli.ts run --queue repos.json --state state/night --hours 6.5
+node src/cli.ts report --state state/night     # rebuild the report
+```
+
+A sleeping computer pauses the run. To keep it awake, put `caffeinate -i` in front of the `run` command on macOS, or `systemd-inhibit --what=sleep:idle` on Linux. On Windows, turn off sleep in the power settings.
+
+### Try the pull-the-plug test
+
+1. Start a short run, which stops after the first missed bug: `node src/cli.ts run --queue repos.json --state state/demo --hours 0.5 --max-missed 1`
+2. When the log shows `"step":"repair1"`, close the terminal or kill the process.
+3. Run the same command again. The log shows `resume` with the finished steps, and carries on at `repair1`.
 
 Run these from the project folder. `--queue` and `--state` must be below it, and a link or junction that leads out of it is rejected.
 
@@ -110,14 +155,15 @@ If a run stops for any reason, run the same command again. The hours start over,
 - The unfinished mutation continues at the step that was interrupted. Finished mutations are skipped.
 - Every step first resets the clone to a known commit, so repeating one is safe.
 - Before committing, Testimony looks for the mutation ID in the branch, so no test is committed twice.
-- Windows normally ends the repair or test process together with a killed run. If the last recorded one is still running, the next run stops it first, matching it by process ID and start time.
+- A repair or test process can outlive a killed run. If the last recorded one is still running, the next run stops it first, matching it by process ID and start time.
 - A lock stops two runs from sharing a state folder.
 
 When a model is rate-limited or unreachable, the wait is logged and the step is retried with growing delays. Any other failure is recorded against that mutation and the run moves on.
 
 ## Limits
 
-- Windows only, and it does not keep the PC awake.
+- The overnight run was on Windows. On Ubuntu 24.04 (WSL), the test suite passes, and so does a real run that was killed in the middle of a Tirion repair and restarted. macOS uses the same code as Linux, but has not been tried yet.
+- It does not keep the computer awake by itself.
 - It mutates JavaScript and TypeScript in `src/` or `packages/*/src/` only.
 - Mutations run one at a time, each with a full test run. A slow suite means few mutations per night.
 - A bug that makes the tests time out counts as caught, and so does a failure from a flaky test.
@@ -136,15 +182,17 @@ A bug that only an excluded test would catch is therefore reported as missed.
 
 ## Development
 
-```powershell
-npm.cmd run typecheck
-npm.cmd test
-npm.cmd run coverage   # also writes lcov.info
+```bash
+npm run typecheck
+npm test
+npm run coverage   # also writes lcov.info
 ```
+
+In Windows PowerShell, use `npm.cmd` if `npm` is blocked.
 
 The tests use fake models and small throwaway Git repositories, so they need no key and make no model calls. One of them kills a run in the middle of a repair and checks that the next run resumes it.
 
-GitHub Actions runs the same checks and a SonarQube Cloud scan. The scan needs a repository secret, `SONAR_TOKEN`, and two repository variables, `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`. Turn off Automatic Analysis in the SonarQube Cloud project, because it conflicts with a scan from CI.
+GitHub Actions runs the type check and tests on Windows, Linux and macOS, and a SonarQube Cloud scan on Windows. The scan needs a repository secret, `SONAR_TOKEN`, and two repository variables, `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`. Turn off Automatic Analysis in the SonarQube Cloud project, because it conflicts with a scan from CI.
 
 ## Built with
 

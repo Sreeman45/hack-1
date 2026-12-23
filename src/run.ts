@@ -6,7 +6,7 @@ import { realModels, type Models } from "./models.ts";
 import { isMutable, listMutations, type Mutation } from "./mutations.ts";
 import { Clone, repoName, type QueuedRepo } from "./repo.ts";
 import { writeReport } from "./report.ts";
-import { createLog, errorText, killTree, readJson, runProc, sleep, systemTool, tail, writeAtomic, type Log } from "./util.ts";
+import { createLog, errorText, killTree, processStart, readJson, sleep, stopChildrenOnSignal, tail, writeAtomic, type Log } from "./util.ts";
 
 interface Active {
   readonly start: MutationState;
@@ -30,12 +30,10 @@ function readMark(file: string): ProcMark | undefined {
   throw new Error(`${basename(file)} is damaged; delete it if no other run is using this state folder`);
 }
 
-/** True only for the same process: Windows reuses pids, so the start time must match too. */
+/** True only for the same process: systems reuse pids, so the start time must match too. */
 async function isAlive({ pid, at }: ProcMark): Promise<boolean> {
-  const script = `$p = Get-Process -Id ${pid} -ErrorAction SilentlyContinue; if ($p) { ([DateTimeOffset]$p.StartTime).ToUnixTimeMilliseconds() }`;
-  const result = await runProc([systemTool("WindowsPowerShell", "v1.0", "powershell.exe"), "-NoProfile", "-NonInteractive", "-Command", script], { cwd: process.cwd(), timeoutMs: 30_000 });
-  const started = Number(result.stdout.trim());
-  return started > 0 && Math.abs(started - at) < 5_000;
+  const started = await processStart(pid);
+  return started !== undefined && Math.abs(started - at) < 5_000;
 }
 
 /** One repo's turn-by-turn progress. */
@@ -70,6 +68,7 @@ export async function run(options: RunOptions): Promise<number> {
   writeAtomic(lockFile, JSON.stringify({ pid: process.pid, at: Math.round(Date.now() - process.uptime() * 1000) }));
 
   const log = createLog(join(state, "run.jsonl"));
+  stopChildrenOnSignal();
   // A killed run can leave its Tirion or test process editing the clone.
   if (orphan && (await isAlive(orphan))) {
     log("orphan_killed");

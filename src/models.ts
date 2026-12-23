@@ -1,5 +1,5 @@
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   OmegaRuntime,
@@ -17,7 +17,10 @@ export const REVIEW_MODELS = ["google:gemini-3-flash-preview", "google:gemini-3.
 export const REPAIR_TIMEOUT_MS = 10 * 60_000;
 
 export function tirionBinary(): string {
-  const binary = process.env.TIRION_BIN || join(process.env.LOCALAPPDATA ?? "", "Programs", "tirion", "tirion.exe");
+  const installed = process.platform === "win32"
+    ? join(process.env.LOCALAPPDATA ?? "", "Programs", "tirion", "tirion.exe")
+    : join(homedir(), ".local", "bin", "tirion");
+  const binary = process.env.TIRION_BIN || installed;
   if (!existsSync(binary)) throw new Error(`Tirion binary not found at ${binary}; set TIRION_BIN`);
   return binary;
 }

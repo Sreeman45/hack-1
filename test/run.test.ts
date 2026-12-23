@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { Models } from "../src/models.ts";
 import { BRANCH, type QueuedRepo } from "../src/repo.ts";
 import { run } from "../src/run.ts";
+import { sleep } from "../src/util.ts";
 import { GOOD_TEST, fakeModels, fixtureRepo, git, readLog, tempDir } from "./helpers.ts";
 
 function isRunning(pid: number): boolean {
@@ -137,5 +138,33 @@ test("a damaged lock or child file stops the run without showing its content", a
       await assert.rejects(start(fakeModels([])), { message: `${name} is damaged; delete it if no other run is using this state folder` });
     }
     rmSync(join(state, name));
+  }
+});
+
+test("stopping a run on macOS or Linux also stops what its commands started", { skip: process.platform === "win32" && "Windows ends the process tree itself" }, async (t) => {
+  const dir = tempDir(t);
+  const pidFile = join(dir, "grandchild.pid");
+  // Like npx, the command starts a second process that does the work.
+  writeFileSync(join(dir, "command.cjs"), `
+    const { pid } = require("node:child_process").spawn(process.execPath, ["-e", "setTimeout(() => {}, 120000)"]);
+    require("node:fs").writeFileSync(${JSON.stringify(pidFile)}, pid + "\\n");
+    setTimeout(() => {}, 120000);`);
+  writeFileSync(join(dir, "run.mjs"), `
+    import { runProc, stopChildrenOnSignal } from ${JSON.stringify(new URL("../src/util.ts", import.meta.url).href)};
+    stopChildrenOnSignal();
+    await runProc(["node", "command.cjs"], { cwd: ${JSON.stringify(dir)}, timeoutMs: 120000 });`);
+  const waitFor = async (ready: () => boolean): Promise<void> => {
+    for (const until = Date.now() + 20_000; !ready(); await sleep(50)) assert.ok(Date.now() < until, "timed out");
+  };
+  for (const signal of ["SIGINT", "SIGHUP"] as const) {
+    rmSync(pidFile, { force: true });
+    const parent = spawn(process.execPath, [join(dir, "run.mjs")], { stdio: "ignore" });
+    const exited = new Promise((resolve) => parent.once("exit", resolve));
+    await waitFor(() => existsSync(pidFile) && readFileSync(pidFile, "utf8").endsWith("\n"));
+    const grandchild = Number(readFileSync(pidFile, "utf8"));
+    assert.equal(isRunning(grandchild), true);
+    parent.kill(signal);
+    await exited;
+    await waitFor(() => !isRunning(grandchild));
   }
 });

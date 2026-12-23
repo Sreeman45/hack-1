@@ -2,7 +2,7 @@
   {
     "url": "https://github.com/unjs/ufo",
     "commit": "f06c800d0c59f2a4a1b9ba65eb6cb61a84419be6",
-    "install": "npx -y pnpm@10 install --ignore-scripts",
+    "install": "npx -y pnpm@10.32.1 install --ignore-scripts",
     "test": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false",
     "skip": ["src/punycode.ts"],
     "first": { "file": "src/query.ts", "kind": "logical", "original": "key === \"__proto__\" || key === \"constructor\"" }
@@ -10,20 +10,20 @@
   {
     "url": "https://github.com/unjs/citty",
     "commit": "3e342fe7b3f67575faf51df8361d502be6fe32e8",
-    "install": "npx -y pnpm@10 install --ignore-scripts",
+    "install": "npx -y pnpm@10.32.1 install --ignore-scripts",
     "test": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false"
   },
   {
     "url": "https://github.com/h3js/h3",
     "commit": "238aa8ae9ec53ed0a70d37df9f0e525daaf62b1e",
-    "install": "npx -y pnpm@10 install --ignore-scripts",
+    "install": "npx -y pnpm@10.32.1 install --ignore-scripts",
     "test": "node node_modules/vitest/vitest.mjs run test/unit test/ --exclude test/unit/cli.test.ts --exclude test/happydom.test.ts --exclude test/unit/iron-crypto.test.ts --coverage.enabled=false --typecheck.enabled=false",
     "skip": ["src/utils/internal/iron-crypto.ts"]
   },
   {
     "url": "https://github.com/unjs/cookie-es",
     "commit": "f89ede8b60204adfa84a97fb833e0cbae75d0478",
-    "install": "npx -y pnpm@10 install --ignore-scripts",
+    "install": "npx -y pnpm@10.32.1 install --ignore-scripts",
     "test": "node node_modules/vitest/vitest.mjs run --coverage.enabled=false"
   }
 ]
