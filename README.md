@@ -162,7 +162,7 @@ When a model is rate-limited or unreachable, the wait is logged and the step is 
 
 ## Limits
 
-- The overnight run was on Windows. On Ubuntu 24.04 (WSL), the test suite passes, and so does a real run that was killed in the middle of a Tirion repair and restarted. macOS uses the same code as Linux, but has not been tried yet.
+- The overnight run was on Windows. On Ubuntu 24.04 (WSL), the test suite passes, and so does a real run that was killed in the middle of a Tirion repair and restarted. On macOS, the test suite passes in GitHub Actions, but a real overnight run has not been tried there.
 - It does not keep the computer awake by itself.
 - It mutates JavaScript and TypeScript in `src/` or `packages/*/src/` only.
 - Mutations run one at a time, each with a full test run. A slow suite means few mutations per night.
