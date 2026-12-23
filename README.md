@@ -162,7 +162,7 @@ When a model is rate-limited or unreachable, the wait is logged and the step is 
 
 ## Limits
 
-- The overnight run was on Windows. On Ubuntu 24.04 (WSL), the test suite passes, and so does a real run that was killed in the middle of a Tirion repair and restarted. macOS uses the same code as Linux, but has not been tried yet.
+- The overnight run was on Windows. On Ubuntu 24.04 (WSL), the test suite passes, and so does a real run that was killed in the middle of a Tirion repair and restarted. macOS uses the same code as Linux. The test suite passed there once in GitHub Actions, but it is not tested regularly, and no real run has been tried.
 - It does not keep the computer awake by itself.
 - It mutates JavaScript and TypeScript in `src/` or `packages/*/src/` only.
 - Mutations run one at a time, each with a full test run. A slow suite means few mutations per night.
@@ -192,7 +192,7 @@ In Windows PowerShell, use `npm.cmd` if `npm` is blocked.
 
 The tests use fake models and small throwaway Git repositories, so they need no key and make no model calls. One of them kills a run in the middle of a repair and checks that the next run resumes it.
 
-GitHub Actions runs the type check and tests on Windows, Linux and macOS, and a SonarQube Cloud scan on Windows. The scan needs a repository secret, `SONAR_TOKEN`, and two repository variables, `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`. Turn off Automatic Analysis in the SonarQube Cloud project, because it conflicts with a scan from CI.
+GitHub Actions runs the type check and tests on Windows and Linux, and a SonarQube Cloud scan on Windows. The scan needs a repository secret, `SONAR_TOKEN`, and two repository variables, `SONAR_ORGANIZATION` and `SONAR_PROJECT_KEY`. Turn off Automatic Analysis in the SonarQube Cloud project, because it conflicts with a scan from CI.
 
 ## Built with
 
