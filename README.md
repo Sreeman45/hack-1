@@ -1,37 +1,62 @@
 # Testimony
 
-Testimony plants small bugs in a repository, finds the ones its tests miss, and adds tests that provably catch them. It is a command-line tool for Windows, built to run overnight.
+**Your tests are green. Would they notice a bug?** Testimony finds out overnight, then writes the missing tests and proves they work.
 
 ## The problem
 
-A passing test suite shows that the tests pass, not that they would notice a bug. Coverage has the same gap: a line can run in a test that never checks its result. Mutation testing finds these gaps, but leaves you with a long list of them and no tests. Testimony writes the missing tests and commits only those it has proven.
+Coverage tells you a line **ran**. It does not tell you a test would **fail if that line broke**. AI now writes many of our tests, so a green build is even easier to trust and a gap is even easier to miss. Finding these gaps by hand is slow, so it rarely gets done.
 
-In its first trial, on [ufo](https://github.com/unjs/ufo), it changed `||` to `&&` in the check that drops `__proto__` and `constructor` from query strings. All the existing tests still passed. Testimony added a test that fails on that bug.
+A real example from [ufo](https://github.com/unjs/ufo), a URL library:
+
+```diff
+- if (key === "__proto__" || key === "constructor")
++ if (key === "__proto__" && key === "constructor")
+```
+
+This switches off a safety check, and all 489 existing tests still passed. Testimony added a test that catches it.
 
 ## How it works
 
-For each repository in the queue, Testimony clones a pinned commit, installs it and runs its tests. A repository whose tests fail twice is skipped. It then lists possible bugs from the TypeScript syntax tree: changed comparisons, `&&` and `||`, booleans, arithmetic, boundary numbers, empty strings, negated conditions, swapped ternaries and removed calls. Tests, types, generated and vendored files are left out.
+```mermaid
+flowchart TD
+    A["Omega: plant one small bug"] --> B{"Do the existing tests fail?"}
+    B -- "Yes" --> C["Already caught: next bug"]
+    B -- "No, the bug was missed" --> D["Tirion: write the missing test"]
+    D --> E{"Proof, in plain code:<br/>passes on the original,<br/>fails on the bug?"}
+    E -- "Yes" --> F{"Omega reviewer (Gemini):<br/>is it a good test?"}
+    F -- "Yes" --> G["Commit the test locally"]
+    E -- "No" --> H["One more try, then ask a human"]
+    F -- "No" --> H
+    G --> I["Morning report"]
+    C --> I
+    H --> I
+```
 
-Each bug goes through one Omega workflow:
+**Omega** runs the night shift: it moves each bug through the steps and saves a checkpoint after every one. **Tirion** does the repair. Only test files may change, and nothing is pushed.
 
-1. **Mutate:** plant the bug and record the diff.
-2. **Test:** run the full suite. If it fails, the bug is recorded as caught and the workflow stops there.
-3. **Repair:** ask Tirion for a test. Changes to anything but test files are rejected.
-4. **Verify:** without a model, run the new test on the original code (it must pass) and on the bug (it must fail), then run the full suite on the original (it must pass).
-5. **Review:** a second model rejects brittle tests and flags bugs that do not change behavior.
-6. **Commit:** commit the test to the local branch `testimony/repairs`, with the mutation ID in the message.
-
-A rejected test gets one more attempt. After that the bug is listed under "Needs a human". Repositories take turns, one bug each, so a large one cannot use up the night.
-
-## Agent roles
-
-| Role | Who | What it may decide |
+| Role | Who | What it decides |
 |---|---|---|
-| Repairer | Tirion with Claude Opus 5.6 | Writes the test, or claims that the bug changes nothing |
-| Verifier | Plain code, no model | Whether the test really catches the bug |
-| Reviewer | An Omega agent on Gemini 3 Flash or a fallback | Whether a proven test is good enough to keep |
+| Repairer | Tirion with Claude Opus 5.6 | Writes the missing test |
+| Verifier | Plain code, no AI | Whether the test really catches the bug |
+| Reviewer | Omega agent on Gemini | Whether a proven test is worth keeping |
 
-The reviewer cannot approve a test that failed verification. If Gemini 3 Flash is busy, it is retried twice, then Gemini 3.5 Flash-Lite and Gemini 2.5 Flash are tried. The log and the report name the model behind each review. In the overnight run, most reviews came from Gemini 3.5 Flash-Lite, after Gemini 3 Flash reached its daily limit.
+### If a model is unavailable
+
+The reviewer tries these models in order:
+
+1. **Gemini 3 Flash**
+2. **Gemini 3.5 Flash-Lite** (first fallback)
+3. **Gemini 2.5 Flash** (second fallback)
+
+If all three fail, Testimony logs it, waits and tries again. In the overnight run, Gemini 3 Flash reached its daily limit after about 27 minutes, and Flash-Lite took over by itself.
+
+## Overnight run
+
+See the [morning report](results/morning-report.md) and the [full log](results/run.jsonl).
+
+- Started at 5:57:08 PM IST on 23 December 2026 on four open-source projects: ufo, citty, h3 and cookie-es. Unattended, with one start and no restarts.
+- **Standby:** Windows went into standby from about 10:31 to 10:46 PM IST. The run paused and continued by itself, so active time is about 15 minutes less than elapsed time.
+- That standby made one h3 test time out (mutation `298ca2ab5782`), so its "caught" result is not reliable.
 
 ## How to run it
 
